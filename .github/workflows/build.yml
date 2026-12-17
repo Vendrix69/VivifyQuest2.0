@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Vivify-Standalone-2.0
+        working-directory: Vivify-Standalone-2.1
 
     steps:
       - name: Checkout
@@ -32,13 +32,13 @@ jobs:
         working-directory: .
         run: |
           set -euo pipefail
-          test -f Vivify-Standalone-2.0.zip
-          unzip -tq Vivify-Standalone-2.0.zip
-          unzip -q Vivify-Standalone-2.0.zip
-          test -f Vivify-Standalone-2.0/CMakeLists.txt
-          test -f Vivify-Standalone-2.0/qpm.json
-          test -f Vivify-Standalone-2.0/mod.json
-          test -f Vivify-Standalone-2.0/LICENSE
+          test -f Vivify-Standalone-2.1.zip
+          unzip -tq Vivify-Standalone-2.1.zip
+          unzip -q Vivify-Standalone-2.1.zip
+          test -f Vivify-Standalone-2.1/CMakeLists.txt
+          test -f Vivify-Standalone-2.1/qpm.json
+          test -f Vivify-Standalone-2.1/mod.json
+          test -f Vivify-Standalone-2.1/LICENSE
 
       - name: Validate Vivify patch
         run: |
@@ -80,18 +80,18 @@ jobs:
 
       - name: Verify QMOD
         run: |
-          QMOD="release/Vivify2.0.qmod"
+          QMOD="release/Vivify2.1.qmod"
           test -f "$QMOD"
           unzip -tq "$QMOD"
           unzip -p "$QMOD" libVivify.so > /tmp/libVivify.so
           file /tmp/libVivify.so
           file /tmp/libVivify.so | grep -E 'ARM|aarch64'
-          unzip -p "$QMOD" mod.json | jq -e '.id == "vivify" and .version == "2.0.0" and .packageVersion == "1.40.8_7379"'
+          unzip -p "$QMOD" mod.json | jq -e '.id == "vivify" and .version == "2.1.0" and .packageVersion == "1.40.8_7379"'
 
       - name: Upload QMOD
         uses: actions/upload-artifact@v4
         with:
-          name: Vivify2.0
-          path: Vivify-Standalone-2.0/release/Vivify2.0.qmod
+          name: Vivify2.1
+          path: Vivify-Standalone-2.1/release/Vivify2.1.qmod
           if-no-files-found: error
           retention-days: 7
