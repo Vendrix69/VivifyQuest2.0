@@ -27,7 +27,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build jq file unzip
-
       - name: Extract source ZIP
         working-directory: .
         run: |
@@ -39,12 +38,10 @@ jobs:
           test -f Vivify-Standalone-2.1/qpm.json
           test -f Vivify-Standalone-2.1/mod.json
           test -f Vivify-Standalone-2.1/LICENSE
-
       - name: Validate Vivify patch
         run: |
           python3 scripts/validate_standalone.py
           python3 tools/r137-runtime/test_integration.py
-
       - name: Install QPM
         uses: Fernthedev/qpm-action@v1
         with:
@@ -67,17 +64,14 @@ jobs:
         run: |
           echo "$ANDROID_NDK_HOME" > ndkpath.txt
           qpm restore
-
       - name: Build Vivify
         env:
           ANDROID_NDK_HOME: ${{ steps.setup_ndk.outputs.ndk-path }}
         run: |
           qpm s build -- -clean
-
       - name: Package QMOD
         run: |
           python3 scripts/package_qmod.py
-
       - name: Verify QMOD
         run: |
           QMOD="release/Vivify2.1.qmod"
@@ -87,7 +81,6 @@ jobs:
           file /tmp/libVivify.so
           file /tmp/libVivify.so | grep -E 'ARM|aarch64'
           unzip -p "$QMOD" mod.json | jq -e '.id == "vivify" and .version == "2.1.0" and .packageVersion == "1.40.8_7379"'
-
       - name: Upload QMOD
         uses: actions/upload-artifact@v4
         with:
